@@ -23,6 +23,10 @@ create policy "allow_anonymous_insert"
   to anon
   with check (true);
 
+-- 4) 授权 Data API / PostgREST 访问该表（RLS 仍会限制具体读写）
+grant usage on schema public to anon, authenticated;
+grant all on table responses to anon, authenticated, service_role;
+
 -- （不创建任何 select/update/delete 策略，因此匿名用户无法读取数据；
 --   你本人可在 Supabase 后台 Table Editor / SQL 中查看与导出全部记录。）
 

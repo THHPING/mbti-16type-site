@@ -16,7 +16,7 @@ window.APP_CONFIG = {
   // 先在 Supabase 中执行 supabase/schema.sql 建表，
   // 再把下面两项填上即可启用；留空则仅在答题者浏览器本地保存，不上传。
   // ------------------------------------------------------------
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://nqvnkdjfqrydtfemwdry.supabase.co",
+  supabaseAnonKey: "sb_publishable_TqrUBFrcDMqBjQ30lRTs0g_ZpdPvfOv",
   supabaseTable: "responses",
 };
