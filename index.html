@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16 型人格测试 · 性格倾向测试</title>
+  <meta name="description" content="16 型人格测试 / 性格倾向测试，非官方 MBTI，仅供娱乐与自我探索参考。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 首页 -->
+    <section id="view-home" class="view">
+      <div class="card">
+        <h1 id="site-name">16 型人格测试</h1>
+        <p class="subtitle" id="site-subtitle">性格倾向测试</p>
+        <p class="disclaimer" id="site-disclaimer">非官方 MBTI，仅供娱乐与自我探索参考</p>
+
+        <div class="modes">
+          <button class="mode-btn" data-mode="pro">
+            <span class="mode-title">专业版</span>
+            <span class="mode-desc" id="pro-desc">93 题 · 约 20–30 分钟</span>
+          </button>
+          <button class="mode-btn" data-mode="quick">
+            <span class="mode-title">娱乐版</span>
+            <span class="mode-desc" id="quick-desc">8 题 · 约 1 分钟</span>
+          </button>
+        </div>
+
+        <p class="hint">作答不会收集你的姓名、手机号等个人信息，结果仅用于展示人格类型。</p>
+      </div>
+    </section>
+
+    <!-- 答题 -->
+    <section id="view-test" class="view hidden">
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-text" id="progress-text">1 / 93</div>
+        </div>
+
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options" id="options"></div>
+
+        <div class="nav">
+          <button id="btn-prev" class="btn ghost">上一题</button>
+          <button id="btn-next" class="btn">下一题</button>
+          <button id="btn-submit" class="btn primary hidden">查看结果</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section id="view-result" class="view hidden">
+      <div class="card result">
+        <p class="result-label">你的 16 型人格结果</p>
+        <div class="type-code" id="result-code">INTJ</div>
+        <h2 class="type-name" id="result-name">策划者</h2>
+        <p class="type-desc" id="result-desc"></p>
+
+        <div class="dims" id="result-dims"></div>
+        <div class="keywords" id="result-keywords"></div>
+
+        <p class="save-status" id="save-status"></p>
+
+        <div class="result-actions">
+          <button id="btn-share" class="btn">复制结果</button>
+          <button id="btn-retry" class="btn ghost">重新测试</button>
+          <button id="btn-home" class="btn ghost">返回首页</button>
+        </div>
+
+        <p class="disclaimer small" id="result-disclaimer"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
