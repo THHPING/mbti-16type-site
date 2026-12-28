@@ -11,6 +11,7 @@
 - **快速版**：46 题，约 8–12 分钟。
 - 完成后计算 16 型人格结果，并展示对应类型的**特征词条**（关键词标签）。
 - 支持保存每位测试者的**逐题作答**（需配置 Supabase，见下文），站长可在后台查看与导出。
+- 每条作答附带**匿名访客 ID**，用于区分不同答题者（不收集姓名等个人信息）。
 - 结果可用链接分享，也可一键复制文字摘要。
 
 ## 文件结构
@@ -81,6 +82,7 @@ supabaseAnonKey: "eyJhbGciOi...",
 ```sql
 select
   r.created_at,
+  r.visitor_id as 访客ID,
   r.result_type,
   r.version,
   r.total,
@@ -91,6 +93,20 @@ select
 from responses r, jsonb_array_elements(r.answers) as a
 order by r.created_at desc, 题号;
 ```
+
+**如何区分不同答题者（方案 A）：** 每条记录带一个 `visitor_id`（匿名访客 ID，存于答题者浏览器）。同一台设备/浏览器的多次作答共享同一个 ID，不同设备得到不同 ID。可用下面 SQL 按访客汇总：
+
+```sql
+select visitor_id, version, result_type, count(*) as 完成次数, max(created_at) as 最近时间
+from responses
+group by visitor_id, version, result_type
+order by 最近时间 desc;
+```
+
+> 注意：`visitor_id` 存在浏览器 localStorage，清除浏览器数据后会变；同一台设备多人共用时也无法区分。它只是匿名设备标识，不是真实姓名。
+>
+> 已建过表的老项目：在 Supabase SQL Editor 执行这一句即可补上字段，无需重建表：
+> `alter table responses add column if not exists visitor_id text not null default '';`
 
 数据安全：表中启用了行级安全（RLS），匿名访客只能“写入”、不能“读取”他人数据；只有你（项目所有者）能在后台查看全部记录。
 

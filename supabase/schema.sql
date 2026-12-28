@@ -7,12 +7,16 @@
 create table if not exists responses (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
+  visitor_id text not null default '',   -- 匿名访客 ID（同一浏览器持久，用于区分不同答题者）
   version text not null,                -- 'pro' | 'basic' | 'quick'
   result_type text not null,            -- 例如 'INTJ'
   total int not null,                   -- 题目总数
   scores jsonb not null,                -- 各维度得分，如 {"EI":{"E":13,"I":10}, ...}
   answers jsonb not null                -- 逐题作答，数组 [{i,dim,text,choice,selected}, ...]
 );
+
+-- 1b) 已存在的旧表补加 visitor_id 列（新表无需执行，重复执行也无害）
+alter table responses add column if not exists visitor_id text not null default '';
 
 -- 2) 开启行级安全
 alter table responses enable row level security;

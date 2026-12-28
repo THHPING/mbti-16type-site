@@ -10,7 +10,7 @@
   var TYPES = window.TYPES || {};
   var DIM_ORDER = ["EI", "SN", "TF", "JP"];
 
-  var mode = "pro";      // 'pro' | 'quick'
+  var mode = "pro";      // 'pro' | 'basic' | 'quick'
   var questions = [];
   var answers = [];      // null | { choice: 'a' | 'b' }
   var index = 0;
@@ -233,6 +233,24 @@
   }
 
   // ---------- 记录与保存 ----------
+  function getVisitorId() {
+    var key = "mbti16_visitor_id";
+    try {
+      var id = localStorage.getItem(key);
+      if (!id) {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          id = window.crypto.randomUUID();
+        } else {
+          id = "v-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+        }
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch (e) {
+      return "unknown";
+    }
+  }
+
   function buildRecord(result) {
     var answersArr = questions.map(function (q, i) {
       var a = answers[i];
@@ -254,6 +272,7 @@
 
     return {
       version: mode,
+      visitor_id: getVisitorId(),
       result_type: result.code,
       total: questions.length,
       scores: scores,
