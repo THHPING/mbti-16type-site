@@ -7,7 +7,7 @@
 create table if not exists responses (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  version text not null,                -- 'pro' | 'quick'
+  version text not null,                -- 'pro' | 'basic' | 'quick'
   result_type text not null,            -- 例如 'INTJ'
   total int not null,                   -- 题目总数
   scores jsonb not null,                -- 各维度得分，如 {"EI":{"E":13,"I":10}, ...}

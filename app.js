@@ -36,9 +36,16 @@
     $("result-disclaimer").textContent = cfg.disclaimer || "";
     document.title = (cfg.siteName || "16 型人格测试") + " · " + (cfg.subtitle || "性格倾向测试");
 
-    var per = Math.max(1, cfg.quickPerDimension || 2);
-    $("quick-desc").textContent = (per * DIM_ORDER.length) + " 题 · 约 1 分钟";
-    $("pro-desc").textContent = QUESTIONS.length + " 题 · 约 20–30 分钟";
+    function versionTotal(m) {
+      var v = (cfg.versions || {})[m];
+      var perDim = (v && v.perDim) || {};
+      var sum = 0;
+      DIM_ORDER.forEach(function (d) { sum += perDim[d] || 0; });
+      return sum;
+    }
+    $("pro-desc").textContent = versionTotal("pro") + " 题 · 约 30–45 分钟";
+    $("basic-desc").textContent = versionTotal("basic") + " 题 · 约 15–25 分钟";
+    $("quick-desc").textContent = versionTotal("quick") + " 题 · 约 8–12 分钟";
 
     var modeBtns = document.querySelectorAll(".mode-btn");
     Array.prototype.forEach.call(modeBtns, function (btn) {
@@ -69,17 +76,16 @@
 
   // ---------- 组装题目 ----------
   function buildQuestions(m) {
-    if (m === "quick") {
-      var per = Math.max(1, cfg.quickPerDimension || 2);
-      var list = [];
-      DIM_ORDER.forEach(function (dim) {
-        QUESTIONS.filter(function (q) { return q.dim === dim; })
-          .slice(0, per)
-          .forEach(function (q) { list.push(q); });
-      });
-      return list;
-    }
-    return QUESTIONS.slice();
+    var v = (cfg.versions || {})[m];
+    var perDim = (v && v.perDim) || {};
+    var list = [];
+    DIM_ORDER.forEach(function (dim) {
+      var n = perDim[dim] || 0;
+      QUESTIONS.filter(function (q) { return q.dim === dim; })
+        .slice(0, n)
+        .forEach(function (q) { list.push(q); });
+    });
+    return list;
   }
 
   function startTest(m) {

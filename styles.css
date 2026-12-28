@@ -51,7 +51,7 @@ h1 { font-size: 32px; margin: 0 0 4px; font-weight: 700; letter-spacing: 0.5px; 
 }
 .disclaimer.small { margin: 24px 0 0; }
 
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
 .mode-btn {
   border: 1px solid var(--border);
@@ -149,7 +149,7 @@ h1 { font-size: 32px; margin: 0 0 4px; font-weight: 700; letter-spacing: 0.5px; 
 
 .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .card { padding: 28px 20px; }
   .modes { grid-template-columns: 1fr; }
   .type-code { font-size: 42px; letter-spacing: 4px; }
